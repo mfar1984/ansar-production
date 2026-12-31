@@ -105,6 +105,11 @@
               e.full_name AS taken_by_name
          FROM work_order_sheet_photos p
          LEFT JOIN employees e ON e.id = p.taken_by_employee_id
-        WHERE p.sheet_id = ? ORDER BY p.kind ASC, p.sort_order ASC, p.id ASC`,[a])]);return{sheet:c[0],fields:e,items:f,photos:g}}let u=`CONCAT(
-  LEFT(REPLACE(s.customer_ic, ' ', ''), 6), '-**-**',
-  RIGHT(REPLACE(s.customer_ic, ' ', ''), 2))`}};
+        WHERE p.sheet_id = ? ORDER BY p.kind ASC, p.sort_order ASC, p.id ASC`,[a])]);return{sheet:c[0],fields:e,items:f,photos:g}}let u=`CASE
+  WHEN s.customer_ic IS NULL OR REPLACE(s.customer_ic, ' ', '') = '' THEN NULL
+  WHEN CHAR_LENGTH(REPLACE(s.customer_ic, ' ', '')) < 8
+    THEN REPEAT('*', CHAR_LENGTH(REPLACE(s.customer_ic, ' ', '')))
+  ELSE CONCAT(
+    LEFT(REPLACE(s.customer_ic, ' ', ''), 6), '-**-**',
+    RIGHT(REPLACE(s.customer_ic, ' ', ''), 2))
+END`}};
