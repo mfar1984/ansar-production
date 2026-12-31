@@ -106,6 +106,14 @@ CREATE TABLE IF NOT EXISTS `work_order_types` (
   -- counting a work order TYPE in that endpoint's usage figure would make a repair category
   -- UNDELETABLE because something DEFAULTS to it - a usage guard nobody asked for, raised by a
   -- settings row rather than by a record. Degrading a default is cheaper than blocking a delete.
+  --
+  -- ── SUPERSEDED, AND WHY ──
+  --
+  -- That held while this was only a default. The technician's per-asset close from the phone now
+  -- reads this column as the ONLY source of the kind, so a value that went stale refused every
+  -- unit on every job of the type. `asset-repair-categories.ts` therefore does know this table:
+  -- a rename carries onto it, and a category cannot be deactivated or removed while an ACTIVE
+  -- type records under it. The close dialog still resolves the value against the active master.
   `maintenance_kind`    VARCHAR(60)  DEFAULT NULL,
   -- The form's default checklist; the operator can override it per work order.
   `default_template_id` INT          DEFAULT NULL,

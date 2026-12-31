@@ -111,7 +111,9 @@ CREATE TABLE IF NOT EXISTS `work_order_assets` (
   -- choose and a job closed last year keeps naming who closed it.
   `completed_by_employee_id` INT DEFAULT NULL,
   -- The `asset_maintenance` row this asset's completion produced. NULL until done, and NULL again
-  -- if the round is later deleted from Maintenance & Repairs - the work still happened.
+  -- if the round is later deleted from Maintenance & Repairs - the work still happened. That holds
+  -- on a job that is closed or cancelled. On one still running `assets/history.ts` puts the unit
+  -- back to `pending` as well, or the service would never be recorded again.
   `maintenance_id` INT UNSIGNED DEFAULT NULL,
   `created_at`    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at`    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
